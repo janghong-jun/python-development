@@ -269,7 +269,7 @@ OTHER_SIDE_PROJECTS = (
         ),
         ("Python", "HTML", "CSS", "WeasyPrint"),
         (
-            ("GitHub 소스 코드", "https://github.com/janghong-jun/resume"),
+            ("GitHub 소스 코드", "https://github.com/janghong-jun/python-development"),
         ),
     ),
 )
@@ -563,12 +563,11 @@ li { margin: 0 0 1.5px; padding-left: 1px; break-inside: avoid; page-break-insid
 
 section.doc-sec {
   margin-bottom: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
-section.page-start {
-  break-before: page;
-  page-break-before: always;
-}
-
 h2 {
   font-size: 10.2pt;
   color: var(--strong);
@@ -1013,10 +1012,8 @@ def h2(title: str) -> str:
     return f"<h2>{esc(title)}</h2>"
 
 
-def sec(title: str, body: str, *, page_start: bool = False, extra_cls: str = "") -> str:
+def sec(title: str, body: str, *, extra_cls: str = "") -> str:
     cls_parts = ["doc-sec"]
-    if page_start:
-        cls_parts.append("page-start")
     if extra_cls:
         cls_parts.append(extra_cls)
     return f"<section class='{' '.join(cls_parts)}'>{h2(title)}{body}</section>"
@@ -1087,7 +1084,7 @@ def routine_challenger_card(*, compact: bool = False) -> str:
     title, meta, desc, items, stack, links = ROUTINE_CHALLENGER
     shown_items = items[:5] if compact else items
     link_html = " &nbsp;|&nbsp; ".join(
-        f"<a href='{esc(url)}'>{esc(label)} ({esc(url.replace('https://', ''))})</a>"
+        f"<a href='{esc(url)}'>{esc(label)}</a>"
         for label, url in links
     )
     chips_html = "<div class='chips'>" + "".join(f"<span>{esc(x)}</span>" for x in stack) + "</div>"
@@ -1260,7 +1257,7 @@ def ai_and_side_section(title: str = "핵심 사이드 프로젝트 (Routine Cha
 
 
 def application_body() -> str:
-    """입사지원서: 첫 페이지부터 핵심 요약·경력·기술 스택·핵심 역량·학력/자격을 일목요연하게 배치."""
+    """입사지원서: 요약·핵심 역량·경력·기술 스택·학력/자격 순으로 배치."""
     head = (
         "<section class='doc-sec'>"
         + banner(f"{NAME} 입사지원서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
@@ -1271,15 +1268,15 @@ def application_body() -> str:
     )
     return (
         head
+        + sec("핵심 역량", competency_grid())
         + sec("재직 경력 요약", career_summary_table())
         + sec("기술 스택", stack_table())
-        + sec("핵심 역량", competency_grid(), page_start=True)
         + sec("학력 · 자격 · 교육 · 수상", education_table() + credentials_table())
     )
 
 
 def career_detail_body() -> str:
-    """상세경력기술서: Routine Challenger 및 AI 협업 개발을 최상단 핵심 섹션으로 전면 배치."""
+    """상세경력기술서: 경력 요약·역량·기술 환경·실무 프로젝트·회사 경력 순으로 배치."""
     head = (
         "<section class='doc-sec'>"
         + banner(f"{NAME} 상세경력기술서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
@@ -1289,11 +1286,13 @@ def career_detail_body() -> str:
     )
     return (
         head
+        + sec("핵심 업무 역량", competency_grid())
+        + sec("기술 및 개발 환경", stack_table())
+        + sec("문제 해결 및 업무 개선 사례", improvement_table())
+        + sec("대표 실무 프로젝트 및 성과", featured_cards())
         + ai_and_side_section("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
-        + sec("대표 실무 프로젝트 및 성과", featured_cards(), page_start=True)
-        + sec("문제 해결 및 업무 개선 사례", improvement_table(), page_start=True)
         + unified_career_section("회사 경력 및 담당 업무 상세")
-        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table(), page_start=True)
+        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table())
     )
 
 
@@ -1321,26 +1320,24 @@ def integrated_body() -> str:
     )
     part1 = (
         part1_head
+        + sec("핵심 역량", competency_grid())
         + sec("재직 경력 요약", career_summary_table())
         + sec("기술 스택", stack_table())
-        + sec("핵심 역량", competency_grid(), page_start=True)
         + sec("학력 · 자격 · 교육 · 수상", education_table() + credentials_table())
     )
     part2 = (
-        "<section class='doc-sec page-start'>"
+        "<section class='doc-sec'>"
         + part_header("PART 02 · CAREER DETAIL", "상세경력기술서")
-        + h2("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
-        + routine_challenger_card(compact=False)
-        + ai_philosophy_box()
-        + other_side_cards()
+        + h2("문제 해결 및 업무 개선 사례")
+        + improvement_table()
         + "</section>"
-        + sec("대표 실무 프로젝트 및 성과", featured_cards(), page_start=True)
-        + sec("문제 해결 및 업무 개선 사례", improvement_table(), page_start=True)
+        + sec("대표 실무 프로젝트 및 성과", featured_cards())
+        + ai_and_side_section("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
         + unified_career_section("회사 경력 및 담당 업무 상세")
-        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table(), page_start=True)
+        + sec(f"전체 프로젝트 이력 ({count_label()})", project_table())
     )
     part3 = (
-        "<section class='doc-sec page-start'>"
+        "<section class='doc-sec'>"
         + part_header("PART 03 · COVER LETTER", "자기소개서")
         + f"<div class='quote'>“{esc(COVER_QUOTE)}”<div class='sub-q'>{esc(COVER_AI_NOTE)}</div></div>"
         + "</section>"
@@ -1353,7 +1350,7 @@ DOCUMENTS: dict[str, tuple[str, str, callable]] = {
     "application": ("입사지원서", "입사지원서", application_body),
     "career_detail": ("상세경력기술서", "상세경력기술서", career_detail_body),
     "cover_letter": ("자기소개서", "자기소개서", cover_letter_body),
-    "integrated": ("입사지원서_통합본", "입사지원서 · 상세경력기술서 · 자기소개서", integrated_body),
+    "integrated": ("입사지원서_통합본", "입사지원서", integrated_body),
 }
 
 
