@@ -1311,7 +1311,7 @@ def integrated_body() -> str:
     """통합본: 입사지원서 + 상세경력기술서 + 자기소개서를 중복 배너·통계 없이 하나의 흐름으로 통합."""
     part1_head = (
         "<section class='doc-sec'>"
-        + banner(f"{NAME} 입사지원서 · 경력기술서 · 자기소개서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
+        + banner(f"{NAME} 입사지원서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
         + part_header("PART 01 · APPLICATION", "입사지원서")
         + h2("지원자 요약 및 핵심 성과")
         + intro_box()
@@ -1350,7 +1350,7 @@ DOCUMENTS: dict[str, tuple[str, str, callable]] = {
     "application": ("입사지원서", "입사지원서", application_body),
     "career_detail": ("상세경력기술서", "상세경력기술서", career_detail_body),
     "cover_letter": ("자기소개서", "자기소개서", cover_letter_body),
-    "integrated": ("입사지원서_통합본", "입사지원서", integrated_body),
+    "integrated": ("입사지원서_통합본", "입사지원서 · 상세경력기술서 · 자기소개서", integrated_body),
 }
 
 
