@@ -27,14 +27,14 @@ from pathlib import Path
 
 NAME = "장홍준"
 ROLE = "Frontend UI Developer"
-TAGLINE = "React · Next.js · TypeScript · Vue · Web Accessibility · AI-Assisted Development"
+TAGLINE = "React · TypeScript · Vue · Next.js · Web Accessibility"
 SITE_URL = "https://janghong-jun.github.io/resume/"
 SITE_LABEL = "janghong-jun.github.io/resume"
 YEARS_LABEL = "13년 이상"
 PRODUCTIVITY = "하루 평균 6~8페이지, 최대 20~30페이지"
 FONT_STACK = "'Noto Sans CJK KR','Noto Sans KR','Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif"
 SECTORS = {"finance": "금융 · 보험", "public": "공공", "enterprise": "일반 기업 · 기타"}
-EXPECTED = {"total": 40, "finance": 12, "public": 8, "enterprise": 24, "react": 3, "vue": 2}
+EXPECTED = {"total": 45, "finance": 13, "public": 9, "enterprise": 23, "react": 3, "vue": 2}
 
 
 @dataclass(frozen=True)
@@ -60,10 +60,13 @@ class Project:
 
 
 F_HANWHA = Featured(
-    "React UI 개발 (PA)", "융자모바일 100% (단독 진행) / 관리자 기존 소스 오류 수정",
+    "React UI 개발 (PA)", "UI 파트 2명 / 3개 채널 중 신규 2개 채널 참여 / 융자모바일 담당 범위 100%",
     ("React", "TypeScript", "Vite", "pnpm", "TanStack Router", "Radix UI", "Tailwind CSS", "SCSS Modules", "Storybook", "ESLint", "Lighthouse"),
     (
-        "융자모바일 UI 개발 단독 수행 (프로젝트 초기 세팅부터 실무 UI 개발까지)",
+        "전체 3개 채널 중 신규 구축 대상 2개 채널의 UI 개발 참여",
+        "신규 채널인 융자모바일 약 300페이지 UI를 프로젝트 초기 세팅부터 단독 제작",
+        "다른 신규 채널의 공통 컴포넌트 및 UI 가이드 전체 제작",
+        "기존 소스를 재사용하는 채널의 AS-IS 오류 분석 및 수정 대응",
         "React·TypeScript·Vite·pnpm 기반 개발환경 구성",
         "TanStack Router 기반 라우팅 및 Storybook 기반 컴포넌트 관리 환경 구성",
         "디자인 시스템 재구성 및 공통 컴포넌트 37종 설계·구현",
@@ -78,6 +81,7 @@ F_HANWHA = Featured(
         "반복되는 업무 UI를 분석해 공통 컴포넌트 37종을 설계·구현하고 재사용 가능한 구조 구축",
         "업무 로직을 포함한 컴포넌트 7종의 데이터와 UI 처리 로직을 분리해 확장성과 재사용성 확보",
         "개발환경, 라우팅, Storybook 및 디자인 시스템을 초기 구성해 후속 화면 개발 기반 마련",
+        "신규 채널 1개(약 300페이지) 단독 제작과 다른 채널의 공통 UI 가이드 제공으로 채널별 개발 기반 정리",
         "WBS 기준 개발 일정 약 1개월 반 단축에 기여",
         "프로젝트 전체 파일 기준 Lighthouse Accessibility 100점 달성",
     ),
@@ -114,13 +118,14 @@ F_MIRAE = Featured(
     ),
 )
 F_DONGYANG = Featured(
-    "Vue UI 개발 (PA)", "UI 개발 40%", ("Vue", "Vuetify", "Lighthouse"),
+    "Vue UI 개발 (PA)", "UI 개발 60%", ("Vue", "Vuetify", "Lighthouse"),
     (
         "Vue·Vuetify 기반 컴포넌트 개발", "화면 구현 및 공통 UI 컴포넌트 일부 제작",
         "기존 컴포넌트 개선", "Lighthouse 기반 웹 접근성 검수 및 점검 결과 문서화",
         "담당 업무 외 팀원 개발 지원",
     ),
     (
+        "UI 파트 3명 중 담당 범위 기여도 60%로 Vue·Vuetify 기반 화면 및 공통 컴포넌트 개발",
         "공통 UI 컴포넌트를 제작하고 기존 컴포넌트를 개선해 화면 구현 기준 통일에 기여",
         "담당 업무 외 팀원 개발 지원", "프로젝트 전체 파일 기준 Lighthouse Accessibility 100점 달성",
         "웹 접근성 인증 심사 대응을 거쳐 웹 접근성 품질인증 마크 획득",
@@ -169,7 +174,8 @@ PROJECTS = (
     Project("2025.08.13 ~ 2025.10.24", "미래에셋증권", "AI Multi Agent 프레임워크 구축", "React UI (단독 수행)", "finance", "react", F_MIRAE),
     Project("2025.07.01 ~ 2025.07.31", "라이나생명", "라이나ONE 기업 홈페이지 개선", "UI (단독 수행)", "finance"),
     Project("2024.09.02 ~ 2025.03.21", "동양생명", "마이엔젤 서비스 통합 구축", "Vue UI (PA)", "finance", "vue", F_DONGYANG),
-    Project("2024.07 ~ 2024.08", "한국교과서협회", "AIDT", "Vue UI (단독 수행)", "enterprise", "vue"),
+    Project("2024.08 ~ 2024.09", "허브원이엔씨", "MKB 북클럽", "UI (PL)", "enterprise"),
+    Project("2024.07 ~ 2024.08", "한국교과서협회", "AIDT", "Vue UI (단독 수행)", "public", "vue"),
     Project("2023.11 ~ 2024.05", "신한라이프", "GA 영업지원시스템", "모바일 UI (단독 수행)", "finance", "", F_SHINHAN),
     Project("2023.01 ~ 2023.07", "현대해상", "다이렉트 고도화", "UI (PA)", "finance", "", F_HYUNDAI),
     Project("2022.04 ~ 2022.08", "삼성화재", "다이렉트 리뉴얼", "UI (PA)", "finance"),
@@ -205,13 +211,24 @@ PROJECTS = (
     Project("2013.05 ~ 2013.06", "KT", "KT 미디어허브 구축", "UI (PA)", "enterprise"),
     Project("2013.04 ~ 2013.05", "동화면세점", "모바일웹 구축", "UI (PA)", "enterprise"),
     Project("2013.03 ~ 2013.04", "부천시", "부천시립도서관 리뉴얼", "UI (PA)", "public"),
-    Project("2012.12 ~ 2013.02", "삼성생명", "패밀리사이트 리뉴얼", "UI (PA)", "enterprise"),
+    Project("2012.12 ~ 2013.02", "삼성생명", "패밀리사이트 리뉴얼", "UI (PA)", "finance"),
     Project("2012.10 ~ 2012.10", "한화S&C", "웹 접근성 개선", "UI (PA)", "enterprise"),
     Project("2012.09 ~ 2012.09", "부천시", "오정구청 리뉴얼 구축", "UI (PA)", "public"),
 )
 
+PROJECT_CONTEXT = {
+    "융자 차세대 시스템 구축": "금융 업무 화면에서 반복되는 UI 구현 방식을 정리하고, 후속 화면 개발에 재사용할 수 있는 공통 기준과 컴포넌트가 필요한 상황",
+    "하이코칭시스템 구축": "공공 교육 서비스의 UI를 단독으로 구축하며 KRDS와 KWCAG 2.2를 고려한 화면 구현 및 품질 검수가 필요한 업무",
+    "AI Multi Agent 프레임워크 구축": "생성형 AI 대화 과정에서 대기·스트리밍·오류 등 응답 상태를 구분해 사용자에게 전달할 UI가 필요한 상황",
+    "마이엔젤 서비스 통합 구축": "기존 컴포넌트와 화면 구현 기준을 정리하고, 서비스 통합 과정에서 UI 일관성과 접근성 품질을 확보해야 하는 업무",
+    "GA 영업지원시스템": "다수의 모바일 화면과 연계 채널에 일관된 UI 구현 기준을 적용해야 하는 상황",
+    "다이렉트 고도화": "모바일 UI와 PC UI의 구현 기준을 정리하고, 두 환경에서 일관된 화면 가이드를 제공해야 하는 업무",
+    "원큐 리뉴얼 구축": "대규모 프로젝트에서 담당 채널의 인력 공백이 발생해 기존 화면 구조와 개발 이력을 파악하고 업무를 인수해야 하는 상황",
+}
+
+
 INTRO = (
-    "금융·보험·공공·기업·게임 등 다양한 산업 분야에서 **40건 이상의 SI 프로젝트**를 수행한 Frontend UI Developer입니다. HTML/CSS 기반 웹 퍼블리싱으로 경력을 시작해 React·TypeScript·Vue 기반 UI 개발까지 업무 영역을 확장했습니다.",
+    "금융·보험·공공·기업·게임 등 다양한 산업 분야에서 **40건 이상의 프로젝트**를 수행한 Frontend UI Developer입니다. HTML/CSS 기반 웹 퍼블리싱으로 경력을 시작해 React·TypeScript·Vue 기반 UI 개발까지 업무 영역을 확장했습니다.",
     "프로젝트 초기 개발환경 구성부터 공통 컴포넌트 설계, 복잡한 업무 화면 구현, UI 품질 관리와 웹 접근성 검수까지 UI 개발 전반을 수행해 왔습니다. 반복되는 업무 UI를 재사용 가능한 컴포넌트로 구조화하고, 데이터와 화면 처리 로직을 분리해 확장성과 유지보수성을 높이는 데 강점이 있습니다.",
     "한화생명 공통 컴포넌트 37종 설계·구현 및 WBS 대비 약 1개월 반 일정 단축 기여, 신한라이프 337개 화면 공통 UI 가이드 적용, 하나은행 인력 공백 채널 250개 화면 인수 등 실무 현장 대응 경험을 보유하고 있습니다.",
     "최근에는 **Next.js·React·TypeScript·Turborepo 기반 'Routine Challenger' 웹·Android 앱**을 기획부터 APK 빌드까지 완주하며, **AI를 단순 코드 생성기가 아닌 개발 파트너로 활용해 방향 설계·검증·품질 책임을 주도하는 워크플로**를 실전으로 증명하고 있습니다.",
@@ -374,7 +391,6 @@ STACK = (
     ("표준·접근성", "웹 표준, KWCAG 2.2, 모바일 웹 접근성 2.2, 앱 접근성 2.2, KRDS, 시맨틱 마크업, Lighthouse"),
     ("반응형 UI", "반응형 웹, 모바일 웹, 크로스 브라우징"),
     ("개발 환경·도구", "Vite, Turborepo, Node.js, pnpm, npm, Git, SVN, ESLint, Prettier"),
-    ("테스트", "Vitest"),
     ("협업", "Jira, Confluence, Figma, PMS"),
 )
 
@@ -834,6 +850,13 @@ h3 {
   text-align: center;
 }
 .stats td.wide { font-size: 7.5pt; line-height: 1.3; font-weight: 500; padding: 3px 6px; text-align: left; }
+.stats-summary { width: 100%; table-layout: fixed; margin-bottom: 4px; }
+.stats-summary th, .stats-summary td { width: 14.2857%; }
+.stats-summary td { white-space: nowrap; font-size: 8pt; padding: 4px 2px; }
+.stats-achievements { width: 100%; table-layout: fixed; margin-bottom: 7px; }
+.stats-achievements th { padding: 4px 5px; }
+.stats-achievements td { vertical-align: top; font-size: 7.1pt; line-height: 1.35; padding: 5px 6px; }
+.stats-achievements td.wide { text-align: left; }
 
 .grid {
   width: 100%;
@@ -1050,22 +1073,35 @@ def intro_box() -> str:
 
 
 def stats_table() -> str:
+    """지원자 요약과 핵심 성과를 별도 표로 구성해 항목별 너비를 안정적으로 배분한다."""
     s = compute_stats()
-    heads = ["총 경력", "총 프로젝트", SECTORS["finance"], SECTORS["public"], SECTORS["enterprise"], "React", "Vue"]
-    vals = [
+
+    summary_heads = ["총 경력", "프로젝트", SECTORS["finance"], SECTORS["public"], SECTORS["enterprise"], "React", "Vue"]
+    summary_values = [
         YEARS_LABEL, count_label(), f"{s['finance']}건", f"{s['public']}건",
         f"{s['enterprise']}건", f"{s['react']}건", f"{s['vue']}건",
     ]
-    out = "<table class='stats'><tr>" + "".join(f"<th>{esc(x)}</th>" for x in heads) + "</tr><tr>"
-    out += "".join(f"<td>{esc(x)}</td>" for x in vals) + "</tr>"
-    out += "<tr><th colspan='3'>웹 접근성</th><th colspan='2'>화면 개발 생산성</th><th colspan='2'>주요 경험</th></tr>"
-    out += (
-        "<tr><td class='wide' colspan='3'>한화생명·경기도교육청·동양생명 Lighthouse Accessibility 100점 · "
-        "KWCAG 2.2 · 모바일/앱 접근성 2.2 · 동양생명 품질인증 마크 획득</td>"
+    summary = (
+        "<table class='stats stats-summary'><colgroup>" + "".join("<col style='width:14.2857%'>" for _ in summary_heads) + "</colgroup><thead><tr>"
+        + "".join(f"<th>{esc(x)}</th>" for x in summary_heads)
+        + "</tr></thead><tbody><tr>"
+        + "".join(f"<td>{esc(x)}</td>" for x in summary_values)
+        + "</tr></tbody></table>"
     )
-    out += f"<td class='wide' colspan='2'>{esc(PRODUCTIVITY)}</td>"
-    out += "<td class='wide' colspan='2'>Routine Challenger(웹·Android 앱) · AI 협업 개발 · 공통 컴포넌트 37종 · 단독 수행</td></tr></table>"
-    return out
+
+    achievement_items = (
+        ("웹 접근성", "한화생명·경기도교육청·동양생명 Lighthouse Accessibility 100점, KWCAG 2.2 및 모바일·앱 접근성 대응, 동양생명 품질인증 마크 획득"),
+        ("화면 개발 생산성", PRODUCTIVITY),
+        ("주요 경험", "공통 컴포넌트 37종 구축 · 337개 화면 공통 UI 가이드 적용 · 대규모 업무 화면 단독 수행 · Routine Challenger 웹·Android 앱 AI 협업 개발"),
+    )
+    achievements = (
+        "<table class='stats stats-achievements'><colgroup><col style='width:33.3333%'><col style='width:33.3333%'><col style='width:33.3334%'></colgroup><thead><tr>"
+        + "".join(f"<th>{esc(label)}</th>" for label, _ in achievement_items)
+        + "</tr></thead><tbody><tr>"
+        + "".join(f"<td class='wide'>{esc(value)}</td>" for _, value in achievement_items)
+        + "</tr></tbody></table>"
+    )
+    return summary + achievements
 
 
 def career_summary_table() -> str:
@@ -1159,12 +1195,18 @@ def project_card(p: Project) -> str:
     f = p.featured
     if not f:
         return ""
+    context = PROJECT_CONTEXT.get(p.title, "")
+    context_html = (
+        f"<div class='summary-line'><b>프로젝트 과제</b> : {esc(context)}</div>"
+        if context else ""
+    )
     return (
         "<article class='card'><div class='head'>"
         f"<div class='name'>{esc(p.client)} {esc(p.title)}</div><div class='date'>{esc(p.period)}</div></div>"
-        f"<div class='role'>역할: {esc(f.role_full)} &nbsp;|&nbsp; 기여도: {esc(f.share)}</div>"
-        "<div class='chips'>" + "".join(f"<span>{esc(x)}</span>" for x in f.stack) + "</div>"
-        f"<div class='lab'>주요 업무</div>{ul(f.duties)}"
+        f"<div class='role'>역할: {esc(f.role_full)} &nbsp;|&nbsp; UI 기여도: {esc(f.share)}</div>"
+        f"<div class='chips'>" + "".join(f"<span>{esc(x)}</span>" for x in f.stack) + "</div>"
+        f"{context_html}"
+        f"<div class='lab'>담당 업무 및 해결</div>{ul(f.duties)}"
         f"<div class='result'><div class='lab'>주요 성과</div>{ul(f.results)}</div></article>"
     )
 
@@ -1172,8 +1214,7 @@ def project_card(p: Project) -> str:
 def featured_cards() -> str:
     cards_html = "".join(project_card(p) for p in PROJECTS if p.featured)
     return (
-        "<div class='note muted'>※ 기여도는 해당 프로젝트 내 UI 개발 파트 기준입니다.</div>"
-        + cards_html
+        cards_html
     )
 
 
@@ -1252,7 +1293,7 @@ def site_link() -> str:
 def ai_and_side_section(title: str = "핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발") -> str:
     return sec(
         title,
-        routine_challenger_card(compact=False) + ai_philosophy_box() + other_side_cards(),
+        ai_philosophy_box() + routine_challenger_card(compact=False) + other_side_cards(),
     )
 
 
@@ -1276,22 +1317,22 @@ def application_body() -> str:
 
 
 def career_detail_body() -> str:
-    """상세경력기술서: 경력 요약·역량·기술 환경·실무 프로젝트·회사 경력 순으로 배치."""
+    """상세경력기술서: 주요 업무와 보유 기술을 먼저 제시하고, 대표 프로젝트의 과제·실행·성과를 최신순으로 정리."""
     head = (
         "<section class='doc-sec'>"
         + banner(f"{NAME} 상세경력기술서", ROLE, f"{site_link()}<br>{esc(TAGLINE)}")
         + h2("경력 요약")
+        + intro_box()
         + stats_table()
         + "</section>"
     )
     return (
         head
-        + sec("핵심 업무 역량", competency_grid())
-        + sec("기술 및 개발 환경", stack_table())
-        + sec("문제 해결 및 업무 개선 사례", improvement_table())
-        + sec("대표 실무 프로젝트 및 성과", featured_cards())
-        + ai_and_side_section("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
-        + unified_career_section("회사 경력 및 담당 업무 상세")
+        + sec("주요 업무 및 핵심 역량", competency_grid())
+        + sec("보유 기술 및 개발 환경", stack_table())
+        + sec("대표 프로젝트별 수행 내용 및 성과", featured_cards())
+        + ai_and_side_section("개인 프로젝트 및 AI 협업 개발")
+        + unified_career_section("회사별 경력 및 담당 업무")
         + sec(f"전체 프로젝트 이력 ({count_label()})", project_table())
     )
 
@@ -1328,12 +1369,11 @@ def integrated_body() -> str:
     part2 = (
         "<section class='doc-sec'>"
         + part_header("PART 02 · CAREER DETAIL", "상세경력기술서")
-        + h2("문제 해결 및 업무 개선 사례")
-        + improvement_table()
+        + h2("대표 프로젝트별 수행 내용 및 성과")
+        + featured_cards()
         + "</section>"
-        + sec("대표 실무 프로젝트 및 성과", featured_cards())
-        + ai_and_side_section("핵심 사이드 프로젝트 (Routine Challenger) 및 AI 협업 개발")
-        + unified_career_section("회사 경력 및 담당 업무 상세")
+        + ai_and_side_section("개인 프로젝트 및 AI 협업 개발")
+        + unified_career_section("회사별 경력 및 담당 업무")
         + sec(f"전체 프로젝트 이력 ({count_label()})", project_table())
     )
     part3 = (
